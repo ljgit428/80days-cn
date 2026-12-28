@@ -1,13 +1,23 @@
 # 80 Days 汉化工具（简体中文）
 
-为 inkle 出品的《80 Days》（**GOG 原版 PC，Unity 5 / Mono**）制作简体中文汉化所用的工具与技术笔记。
+为 inkle 出品的《80 Days》（**GOG Unity 2018.4.30f1** / **Steam 最新版 Update 1.18+ Unity 6 `6000.0.59f2`**）制作简体中文汉化所用的工具与技术笔记。
+
+> 本分支基于原始汉化项目 [ljgit428/80days-cn](https://github.com/ljgit428/80days-cn) 修改，新增对 **Steam 最新版（Unity 6 `6000.0.59f2`，Build `20790656`）** 的完整支持，解决直接覆盖 GOG 资产因序列化版本不匹配（`Expected 6000.0.59f2, Actual 2018.4.30f1`）导致的启动黑屏问题，同时保持对 GOG 旧版的兼容。
+
+## Steam Unity 6 适配改动
+
+- **资源序列化重建**：基于 Steam 原版 Unity `6000.0.59f2` 资产重新注入 7 个汉化 TextAsset、103 处界面文本、4 个 Noto Sans SC 静态字体及 4096×4096 TMP 动态图集。
+- **自动识别版本与 PathID**：`_tools2/fix_tmp_atlas.py`、`_tools2/fix_font_robust.py`、`_tools2/apply_ui.py` 改为自动探测 `unity_version` 并按字体名称动态查找 PathID（Steam Unity 6 中 `Lato-Medium SDF Dynamic Fallback` 等 PathID 与 GOG 不同）。
+- **Unity 6 TextMeshPro API 兼容**：`CNText.csproj` 自动探测 `UnityEngine.TextCoreTextEngineModule.dll` 并定义 `UNITY_6`；`CNPrewarm.cs` 适配 Unity 6 的 6 参 `TMP_FontAssetUtilities.GetCharacterFromFontAsset` 重载（同时通过 `#else` 保留 GOG 7 参重载），并跳过 Unity 6 新增的纯拉丁 `LiberationSans SDF - Fallback`。
+- **细节修复**：`CNText.cs` 补译主界面按钮 `PACK -> 打包`；`make_charset.py` 与 `CNPrewarm.cs` 过滤 UTF-8 BOM（`U+FEFF`）；`build_release.py` 修正 `.ps1` 读取编码避免双 BOM。
+- **安装脚本适配**：`install.ps1` / `uninstall.ps1` 自动检测 Steam 与 GOG 常见安装路径，支持 xdelta3 差分安装与一键还原。
 
 ## 下载补丁
 
-成品补丁在 **[Releases](https://github.com/ljgit428/80days-cn/releases)** 页面下载。
+成品补丁在 **[Releases](../../releases)** 页面下载。
 
 补丁只包含 xdelta 差异补丁和汉化自带的程序，**不含任何原版游戏文件**——安装时用你本地的
-正版游戏文件现场生成汉化版，装前逐个校验 MD5，版本不符会直接停止。需要 GOG 版《80 Days》。
+正版游戏文件现场生成汉化版，装前逐个校验 MD5，版本不符会直接停止。
 
 ## 版权说明
 

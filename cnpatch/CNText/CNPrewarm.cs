@@ -77,7 +77,7 @@ public class CNPrewarmRunner : MonoBehaviour
                 Debug.Log("[CN] prewarm disabled by cn_no_prewarm.txt (Pin 仍生效)");
             }
             string p = GameFile("cn_charset.txt");
-            if (File.Exists(p)) charset = File.ReadAllText(p, Encoding.UTF8).Trim();
+            if (File.Exists(p)) charset = File.ReadAllText(p, Encoding.UTF8).Replace("\uFEFF", "").Trim();
             Debug.Log("[CN] charset chars = " + charset.Length + "  frameBudget=" + FrameBudgetMs + "ms");
         }
         catch (System.Exception e) { Debug.LogWarning("[CN] charset read failed: " + e.Message); }
@@ -119,11 +119,12 @@ public class CNPrewarmRunner : MonoBehaviour
 
         // 先 Dynamic 后 Static：真正的光栅化开销都在 Dynamic 上，
         // 烤完之后各 Static 走同一条后备链就只是字典命中了。
+        // Unity 6 中 LiberationSans SDF - Fallback 是纯拉丁辅助动态字体（中文已挂在 LiberationSans SDF 上），跳过以免误报缺字。
         var order = new List<TMP_FontAsset>();
         for (int i = 0; i < all.Length; i++)
-            if (all[i] != null && all[i].atlasPopulationMode == AtlasPopulationMode.Dynamic) order.Add(all[i]);
+            if (all[i] != null && all[i].name != "LiberationSans SDF - Fallback" && all[i].atlasPopulationMode == AtlasPopulationMode.Dynamic) order.Add(all[i]);
         for (int i = 0; i < all.Length; i++)
-            if (all[i] != null && all[i].atlasPopulationMode != AtlasPopulationMode.Dynamic) order.Add(all[i]);
+            if (all[i] != null && all[i].name != "LiberationSans SDF - Fallback" && all[i].atlasPopulationMode != AtlasPopulationMode.Dynamic) order.Add(all[i]);
 
         for (int i = 0; i < order.Count; i++)
         {
@@ -146,10 +147,16 @@ public class CNPrewarmRunner : MonoBehaviour
                 char ch = charset[c];
                 try
                 {
-                    bool alt; TMP_FontAsset src;
+                    bool alt;
                     // 与 TMP_Text.SetArraySizes 渲染每个字符时完全相同的调用
+#if UNITY_6
+                    var got = TMP_FontAssetUtilities.GetCharacterFromFontAsset(
+                        ch, fa, true, FontStyles.Normal, FontWeight.Regular, out alt);
+#else
+                    TMP_FontAsset src;
                     var got = TMP_FontAssetUtilities.GetCharacterFromFontAsset(
                         ch, fa, true, FontStyles.Normal, FontWeight.Regular, out alt, out src);
+#endif
                     if (got == null) missed.Append(ch); else hit++;
                 }
                 catch (System.Exception e)

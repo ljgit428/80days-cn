@@ -235,7 +235,7 @@ public static class CNText
     {
         {"MARKET","市场"},{"BANK","银行"},{"HOTEL","旅馆"},{"PLAN","计划"},{"EXPLORE","探索"},{"WAIT","等待"},
         {"CONVERSE","交谈"},{"TALK","交谈"},{"CHAT","闲聊"},{"BEG","乞讨"},{"RETURN","返回"},{"BEGIN","开始"},
-        {"FOGG","福格"},{"LUGGAGE","行李"},{"DEPART","出发"},{"LEAVE","离开"},{"REST","休息"},{"SLEEP","睡觉"},
+        {"FOGG","福格"},{"LUGGAGE","行李"},{"PACK","打包"},{"DEPART","出发"},{"LEAVE","离开"},{"REST","休息"},{"SLEEP","睡觉"},
         {"STAY","留宿"},{"CONTINUE","继续"},{"BACK","返回"},{"JOURNEY","旅程"},{"ROUTES","路线"},{"MAP","地图"},
         {"TELEGRAM","电报"},{"SHOP","商店"},{"SELL","出售"},{"BUY","购买"},{"CLOSE","关闭"},{"CANCEL","取消"},
         {"DONE","完成"},{"NEXT","下一步"},{"HELP","帮助"},{"SETTINGS","设置"},{"QUIT","退出"},{"SAVE","保存"},

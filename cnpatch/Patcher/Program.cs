@@ -3,13 +3,24 @@ using Mono.Cecil;
 using Mono.Cecil.Cil;
 using Mono.Cecil.Rocks;
 
-var managed = @"F:\Games\80 Days\80 Days_Data\Managed";
-var src = @"D:\git\project\80 days CN\ORIGINAL_BACKUP\80 Days_Data\Managed\Assembly-CSharp.dll";
+var projRoot = Environment.GetEnvironmentVariable("EIGHTYDAYS_ROOT");
+if (string.IsNullOrWhiteSpace(projRoot))
+{
+    var dir = new DirectoryInfo(AppContext.BaseDirectory);
+    while (dir != null && !Directory.Exists(Path.Combine(dir.FullName, "cnpatch"))) dir = dir.Parent;
+    projRoot = dir != null ? dir.FullName : Directory.GetCurrentDirectory();
+}
+var gameDir = Environment.GetEnvironmentVariable("EIGHTYDAYS_GAME") ?? @"D:\Program Files (x86)\Steam\steamapps\common\80 Days";
+var managed = Path.Combine(gameDir, "80 Days_Data", "Managed");
+var origManaged = Path.Combine(projRoot, "ORIGINAL_BACKUP", "80 Days_Data", "Managed");
+var src = Path.Combine(origManaged, "Assembly-CSharp.dll");
 var helperPath = Path.Combine(managed, "CNText.dll");
-var outPath = @"D:\git\project\80 days CN\patched\Assembly-CSharp.dll";
+var outDir = Path.Combine(projRoot, "patched");
+Directory.CreateDirectory(outDir);
+var outPath = Path.Combine(outDir, "Assembly-CSharp.dll");
 
-var projRoot = @"D:\git\project\80 days CN";
 var resolver = new DefaultAssemblyResolver();
+resolver.AddSearchDirectory(origManaged);
 resolver.AddSearchDirectory(managed);
 var rp = new ReaderParameters { AssemblyResolver = resolver, ReadingMode = ReadingMode.Immediate };
 var asm = AssemblyDefinition.ReadAssembly(src, rp);

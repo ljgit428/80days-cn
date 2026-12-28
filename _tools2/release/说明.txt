@@ -1,38 +1,41 @@
-80 Days（八十天环游地球，GOG 原版 PC）简体中文汉化补丁
-=========================================================
+80 Days（八十天环游地球，Steam Unity 6 版）简体中文汉化补丁
+===============================================================
 
 【这是什么】
-本补丁只包含“差异补丁”和汉化自带的程序，不包含任何游戏原版文件。
+本补丁基于 ljgit428/80days-cn v1.0.1 适配移植至 Steam 最新版（Unity 6 / 6000.0.59f2）。
+补丁只包含“差异补丁”和汉化自带的程序，不包含任何游戏原版文件。
 安装时会用你电脑上的正版游戏文件 + 差异补丁，在本地生成汉化后的文件。
-因此必须先拥有并安装 GOG 版 80 Days。
+因此必须先在 Steam 拥有并安装《80 Days》。
 
 【适用版本】
-GOG 版 80 Days（Unity 5，目录里有 “80 Days.exe” 和 “80 Days_Data”）。
-安装前会逐个校验文件，版本不符会提示并停止，不会改动任何文件。
+Steam 版《80 Days》（Unity 6000.0.59f2 / Update 1.18+，Build 20790656，目录里有 “80 Days.exe” 和 “80 Days_Data”）。
+安装前会逐个校验原版文件 MD5，版本不符会提示并停止，不会改动任何文件。
 
 【安装】
 1. 关闭游戏。
-2. 双击 “安装汉化.bat”，按提示确认游戏目录（直接回车用默认目录），等待完成。
-3. 启动游戏。原版文件会自动备份到 80 Days_Data\_cn_backup。
+2. 双击 “安装汉化.bat”，按提示确认游戏目录（会自动检测 Steam 安装路径，直接回车即可），等待完成。
+3. 通过 Steam 启动游戏。原版文件会自动备份到 80 Days_Data\_cn_backup。
 
 【卸载 / 恢复英文】
-双击 “卸载汉化.bat”；或在 GOG Galaxy 里对游戏执行“验证/修复”。
+双击 “卸载汉化.bat”；或在 Steam 库中右键游戏 -> 属性 -> 已安装文件 -> “验证游戏文件的完整性”。
 
 【注意】
-- GOG Galaxy “验证/修复” 或游戏更新后会变回英文，重新运行安装即可。
-- 存档不受影响。
+- Steam “验证游戏文件的完整性” 或游戏更新后会变回英文，重新运行安装即可。
+- 存档与 Steam 云存档不受影响。
+- 游戏启动后会按每帧 6ms 预算在后台渐进预热中文字形（约 30~40 秒）；低配机器可在游戏根目录新建空文件 cn_no_prewarm.txt 关闭预热。
 
 【补丁内容】
-- resources.assets：全部剧情文字与游戏数据（中文）
-- sharedassets0/1.assets：中文字体（Noto Sans SC，SIL OFL 1.1 授权）
+- resources.assets：全部剧情文字与游戏数据（中文）及 TMP 全局中文后备配置
+- sharedassets0/1.assets：中文字体（Noto Sans SC，SIL OFL 1.1 授权）与 4096×4096 TMP 动态图集
 - level0 / level1 / level7：菜单、设置、制作名单等界面文字
-- Managed\Assembly-CSharp.dll：程序内写死的英文改为中文、中文排版
-- Managed\CNText.dll（汉化自带）：中文断行、空格与标点整理、中文线索生成、中文字形预热
-- cn_charset.txt（汉化自带）：译文用到的全部汉字表，供字形预热使用，删掉会导致个别字显示为空白
+- Managed\Assembly-CSharp.dll：程序内写死的英文改为中文（625 处）、中文排版与标点整理注入
+- Managed\CNText.dll（汉化自带，针对 Unity 6 TMP API 重编译）：中文断行、空格与标点整理、中文线索生成、中文字形预热、界面短标签翻译（含补译 PACK -> 打包）
+- cn_charset.txt（汉化自带）：译文用到的全部汉字表（3693 字），供字形预热使用
 
-【第三方组件】
-- files\xdelta3.exe：xdelta 3.1.0，GPL v2 授权，源码 https://github.com/jmacd/xdelta-gpl
+【第三方组件与致谢】
+- 原汉化译文与核心工具：ljgit428/80days-cn（MIT）
+- files\xdelta3.exe：xdelta3，GPL v2 授权，源码 https://github.com/jmacd/xdelta-gpl
 - 字体：Noto Sans SC，SIL Open Font License 1.1
 
 《80 Days》版权归 inkle Ltd. 所有。本补丁为爱好者制作的非官方汉化，与 inkle 无关，请支持正版。
-项目主页（译文与工具）：https://github.com/ljgit428/80days-cn
+上游项目主页：https://github.com/ljgit428/80days-cn
